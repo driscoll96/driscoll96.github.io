@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cole Driscoll — React Native / Expo Engineer</title>
-<meta name="description" content="React Native and Expo engineer. Consumer mobile products end to end — the app, the backend behind it, and the product decisions in between.">
+<title>Cole Driscoll — Full-Stack Engineer</title>
+<meta name="description" content="Full-stack engineer. Web and mobile products end to end — the app, the backend behind it, and the product decisions in between.">
 <style>
   :root {
     --bg:#fff; --surface:#f7f7f8; --surface-2:#efeff1; --border:#e4e4e7;
@@ -80,6 +80,22 @@
   h2 { font-size:.8125rem; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-faint); font-weight:600; margin:0 0 28px; }
   h3 { font-size:1.3rem; font-weight:620; margin:0 0 6px; letter-spacing:-.015em; }
   h4 { font-size:.9375rem; font-weight:620; margin:0 0 10px; }
+
+  /* ---------- credentials strip ---------- */
+  .stats {
+    display:grid; gap:1px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    background:var(--border); border:1px solid var(--border); border-radius:11px;
+    overflow:hidden; margin:0 0 4px;
+  }
+  .stat { background:var(--bg); padding:18px 22px; }
+  .stat-label {
+    display:block; font-size:.6875rem; text-transform:uppercase; letter-spacing:.09em;
+    color:var(--ink-faint); font-weight:650; margin-bottom:7px;
+  }
+  .stat-value { display:block; font-size:1.0625rem; font-weight:620; letter-spacing:-.01em; color:var(--ink); }
+  .stat-sub { display:block; font-size:.875rem; color:var(--ink-soft); margin-top:4px; }
+  /* the box already has a bottom edge — don't double it with the next section's rule */
+  .stats + section { border-top:0; }
 
   .caps { display:grid; gap:30px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
   .cap h3 { font-size:1.0625rem; margin-bottom:8px; }
@@ -169,6 +185,27 @@
   }
   .case p { font-size:.9375rem; color:var(--ink-soft); }
 
+  /* ---------- code-sample card ---------- */
+  .sample {
+    display:flex; align-items:center; gap:16px; margin:26px 0 0;
+    background:var(--surface); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    border:1px solid var(--border); border-radius:10px; padding:16px 20px;
+    color:var(--ink); transition:border-color .15s, background .15s;
+  }
+  .sample:hover { border-color:var(--accent); text-decoration:none; }
+  .sample-label {
+    font-size:.6875rem; text-transform:uppercase; letter-spacing:.08em; font-weight:650;
+    color:var(--accent); background:var(--accent-soft); border-radius:5px; padding:4px 8px; flex:none;
+  }
+  .sample-title { font-size:.9375rem; color:var(--ink-soft); }
+  .sample-title b { color:var(--ink); font-weight:600; }
+  .sample-go { margin-left:auto; color:var(--ink-faint); flex:none; font-size:1.125rem; }
+  .sample:hover .sample-go { color:var(--accent); }
+  @media (max-width:620px) {
+    .sample { flex-wrap:wrap; gap:10px; }
+    .sample-go { display:none; }
+  }
+
   .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; }
   .tag { font-size:.75rem; background:var(--accent-soft); color:var(--accent); border-radius:5px; padding:3px 8px; font-weight:500; }
 
@@ -199,7 +236,7 @@
     <div>
       <h1>Cole Driscoll</h1>
       <p class="lede">
-        React&nbsp;Native and Expo engineer. I build consumer mobile products end to end —
+        Full-stack engineer. I build web and mobile products end to end —
         the app, the backend behind it, and the product decisions in between.
       </p>
       <!-- SLOT: keep current or delete. Highest-value line on the page. -->
@@ -207,9 +244,33 @@
     </div>
   </header>
 
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-label">Experience</span>
+      <span class="stat-value">7 years</span>
+      <span class="stat-sub">Shipping production software since 2019</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Role</span>
+      <span class="stat-value">Full-stack engineer</span>
+      <span class="stat-sub">Next.js · React&nbsp;Native · NestJS · Postgres</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Expertise</span>
+      <span class="stat-value">Health &amp; insurance · Marketplaces</span>
+      <span class="stat-sub">Consumer apps and two-sided platforms</span>
+    </div>
+  </div>
+
   <section>
     <h2>What I do</h2>
     <div class="caps">
+      <div class="cap">
+        <h3>Web</h3>
+        <p>Where most of my work has been. Close to five years on internal platforms at Amazon,
+           then Valley end to end on Next.js, tRPC and Postgres — auth, payments and the data
+           model underneath.</p>
+      </div>
       <div class="cap">
         <h3>Mobile</h3>
         <p>React Native and Expo on iOS and Android. Native module integration, performance work,
@@ -376,6 +437,15 @@
       </div>
         <button class="cbtn next" type="button" aria-label="Scroll right">›</button>
       </div>
+
+      <a class="sample" href="code/valley-stripe-webhooks.html">
+        <span class="sample-label">Code sample</span>
+        <span class="sample-title">
+          <b>The Stripe webhook path</b> — 240 lines of mine, verbatim, including a double-charge
+          bug I shipped and why its sibling handler was immune
+        </span>
+        <span class="sample-go">&rarr;</span>
+      </a>
 
       <p style="margin-top:24px;">
         I also did the cold start myself — direct outreach to get creators and brands onto the
